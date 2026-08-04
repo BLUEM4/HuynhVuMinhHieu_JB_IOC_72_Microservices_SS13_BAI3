@@ -32,11 +32,6 @@ public class AuthController {
         return authService.generateTestToken(username);
     }
 
-    /**
-     * Bai 3: dang nhap. Thanh cong -> 200 OK kem JWT.
-     * That bai -> GlobalExceptionHandler bat BadCredentialsException,
-     * tra ve 401 Unauthorized voi thong bao "Bad credentials".
-     */
     @PostMapping("/login")
     public LoginResponse login(@RequestBody LoginRequest request) {
         String token = authService.login(request);

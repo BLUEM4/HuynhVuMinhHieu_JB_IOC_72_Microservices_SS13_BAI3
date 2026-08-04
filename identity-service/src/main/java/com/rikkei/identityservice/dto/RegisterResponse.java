@@ -1,9 +1,5 @@
 package com.rikkei.identityservice.dto;
 
-/**
- * Response KHONG bao gio chua truong password - dung DTO rieng thay vi
- * tra thang ve Entity User de tranh lo mat khau (du la mat khau da bam).
- */
 public class RegisterResponse {
 
     private String id;

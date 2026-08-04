@@ -21,9 +21,6 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
-                // Bai 3: STATELESS - Server KHONG tao HttpSession/JSESSIONID.
-                // Moi request phai tu chung minh danh tinh bang JWT rieng, khong
-                // dua vao trang thai dang nhap luu tren Server.
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()

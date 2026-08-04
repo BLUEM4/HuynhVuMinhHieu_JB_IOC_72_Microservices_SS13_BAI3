@@ -38,17 +38,6 @@ public class AuthService {
                 .orElseThrow(() -> new RuntimeException("Khong tim thay user: " + username));
         return jwtUtil.generateToken(user);
     }
-
-    /**
-     * Bai 3: xac thuc dang nhap.
-     * - Tim user theo username. Neu KHONG ton tai -> nem BadCredentialsException
-     *   (thong bao chung chung, khong duoc lo "khong tim thay user").
-     * - Neu ton tai, dung passwordEncoder.matches(rawPassword, hashedPassword)
-     *   de doi soat - TUYET DOI khong dung == hay equals() de so sanh.
-     * - Neu sai mat khau -> cung nem BadCredentialsException voi thong bao
-     *   chung chung nhu tren.
-     * - Neu dung -> tao va tra ve JWT.
-     */
     public String login(LoginRequest request) {
         User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new BadCredentialsException("Bad credentials"));

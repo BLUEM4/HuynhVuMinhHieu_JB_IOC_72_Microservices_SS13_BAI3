@@ -22,11 +22,7 @@ public class JwtUtil {
     @Value("${jwt.expiration}")
     private long expirationMs;
 
-    /**
-     * Bai 2: tao JWT tu thong tin User.
-     * - Claim "sub" (subject) = username
-     * - Custom claim "role" = vai tro cua user
-     */
+   
     public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("role", user.getRole());

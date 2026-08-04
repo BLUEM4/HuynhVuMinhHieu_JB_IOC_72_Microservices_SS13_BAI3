@@ -11,11 +11,6 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    /**
-     * Bai 3: khong duoc phan biet "sai mat khau" hay "khong tim thay user" -
-     * luon tra ve thong bao chung chung "Bad credentials" + 401, tranh lo
-     * thong tin cho ke tan cong do (username co ton tai trong he thong hay khong).
-     */
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<Map<String, Object>> handleBadCredentials(BadCredentialsException e) {
         return ResponseEntity

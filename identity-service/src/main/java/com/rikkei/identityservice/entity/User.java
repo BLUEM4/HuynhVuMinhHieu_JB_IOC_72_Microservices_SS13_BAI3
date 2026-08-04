@@ -18,10 +18,6 @@ public class User {
     @Column(unique = true, nullable = false)
     private String username;
 
-    /**
-     * Luon luu chuoi da bam BCrypt (vd: $2a$10$...), KHONG BAO GIO luu
-     * mat khau goc dang plain-text.
-     */
     @Column(nullable = false)
     private String password;
 

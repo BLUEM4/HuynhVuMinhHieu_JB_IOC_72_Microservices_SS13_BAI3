@@ -1,5 +1,5 @@
 server:
-  port: 8090   # De bai goc yeu cau 8080, doi sang 8090 do may khong dung duoc port 8080
+  port: 8090   
 
 spring:
   application:
@@ -12,8 +12,6 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
-
-# Bai 2: chuoi bi mat toi thieu 256 bit (32 byte) cho thuat toan HS256
 jwt:
   secret: "ThisIsA256BitSecretKeyForJWTSigningDemoPurposeOnly123456"
-  expiration: 3600000   # 1 gio (ms)
+  expiration: 3600000   # 
